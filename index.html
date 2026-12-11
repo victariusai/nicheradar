@@ -1,416 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NicheRadar - YouTube Niche Scanner</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NicheRadar</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0b0f;color:#fff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
-.container{max-width:1200px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:50;background:rgba(10,11,15,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.05);padding:12px 0}
-.header-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-icon{font-size:28px}
-.logo h1{font-size:20px;background:linear-gradient(to right,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.logo p{font-size:10px;color:#666;margin-top:-2px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;border:1px solid transparent;background:transparent;color:#9ca3af;font-size:13px;cursor:pointer;transition:all 0.2s}
-nav button:hover{color:#fff;background:rgba(255,255,255,0.05)}
-nav button.active{color:#fff;background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.2)}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#0a0b0f;color:#fff;font-family:system-ui,sans-serif}
+.c{max-width:1100px;margin:0 auto;padding:0 20px}header{position:sticky;top:0;background:rgba(10,11,15,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05);padding:12px 0;z-index:50}
+.hi{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}.logo h1{font-size:20px;background:linear-gradient(to right,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo p{font-size:10px;color:#666}nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{padding:8px 14px;border-radius:8px;border:1px solid transparent;background:0;color:#9ca3af;font-size:13px;cursor:pointer}
+nav button:hover{color:#fff;background:rgba(255,255,255,.05)}nav button.a{color:#fff;background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.2)}
 .badge{background:#8b5cf6;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;margin-left:4px}
-.live-dot{width:6px;height:6px;background:#ef4444;border-radius:50%;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
-@keyframes spin{to{transform:rotate(360deg)}}
-main{padding:30px 0 80px}
-.section-title{text-align:center;margin-bottom:30px}
-.section-title h2{font-size:36px;background:linear-gradient(to right,#a78bfa,#a855f7,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
-.section-title p{color:#9ca3af;font-size:16px}
-.search-box{max-width:600px;margin:0 auto 30px}
-.search-input{display:flex;align-items:center;background:#12131a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden}
-.search-input span{font-size:24px;padding:0 15px}
-.search-input input{flex:1;background:transparent;border:none;padding:18px 10px;color:#fff;font-size:16px;outline:none}
-.search-input input::placeholder{color:#666}
-.search-input button{margin:6px;padding:12px 24px;background:linear-gradient(to right,#7c3aed,#9333ea);border:none;border-radius:12px;color:#fff;font-weight:600;cursor:pointer;font-size:14px}
-.search-input button:disabled{opacity:0.5;cursor:not-allowed}
-.quick-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:15px}
-.quick-tags button{padding:6px 14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;color:#9ca3af;font-size:12px;cursor:pointer;transition:all 0.2s}
-.quick-tags button:hover{background:rgba(255,255,255,0.1);color:#fff}
-.score-card{padding:30px;border-radius:16px;border:1px solid;margin-bottom:20px}
-.score-card.excellent{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2)}
-.score-card.good{background:rgba(234,179,8,0.08);border-color:rgba(234,179,8,0.2)}
-.score-card.challenging{background:rgba(249,115,22,0.08);border-color:rgba(249,115,22,0.2)}
-.score-card-inner{display:flex;align-items:center;gap:30px;flex-wrap:wrap;justify-content:center}
-.score-circle{position:relative;width:130px;height:130px;flex-shrink:0}
-.score-circle svg{transform:rotate(-90deg)}
-.score-circle .bg{stroke:rgba(255,255,255,0.05)}
-.score-circle .fg{transition:stroke-dashoffset 1.5s ease-out}
-.score-value{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.score-value .num{font-size:36px;font-weight:bold}
-.score-value .label{font-size:11px;color:#9ca3af}
-.score-info{flex:1;min-width:200px}
-.score-info h3{font-size:24px;font-weight:bold;margin-bottom:8px;text-transform:capitalize}
-.score-info .meta{display:flex;flex-wrap:wrap;gap:12px;color:#d1d5db;font-size:14px}
-.save-btn{margin-top:15px;padding:10px 20px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#d1d5db;cursor:pointer;font-size:13px;font-weight:500}
-.save-btn:hover{background:rgba(255,255,255,0.1)}
-.save-btn.saved{background:rgba(139,92,246,0.15);border-color:rgba(139,92,246,0.3);color:#c4b5fd}
-.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
-.metric-card{background:#12131a;border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:16px}
-.metric-card .value{font-size:24px;font-weight:bold;margin-bottom:4px}
-.metric-card .label{font-size:11px;color:#666}
-.metric-card .bar{height:5px;background:rgba(255,255,255,0.05);border-radius:3px;margin-top:8px;overflow:hidden}
-.metric-card .bar-fill{height:100%;background:linear-gradient(to right,#8b5cf6,#06b6d4);border-radius:3px;transition:width 1s ease-out}
-.related-searches{background:#12131a;border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin-bottom:20px}
-.related-searches h4{font-size:13px;color:#d1d5db;margin-bottom:12px}
-.related-searches .tags{display:flex;flex-wrap:wrap;gap:8px}
-.related-searches .tag{padding:6px 14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;font-size:13px;color:#d1d5db}
-.channels-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.channel-card{background:#12131a;border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;transition:border-color 0.2s}
-.channel-card:hover{border-color:rgba(139,92,246,0.2)}
-.channel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.channel-info{display:flex;align-items:center;gap:12px}
-.channel-avatar{width:44px;height:44px;background:rgba(255,255,255,0.05);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-.channel-name{font-size:14px;font-weight:500}
-.channel-handle{font-size:11px;color:#666}
-.channel-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.stat-box{background:rgba(255,255,255,0.03);border-radius:8px;padding:10px}
-.stat-box .stat-label{font-size:10px;color:#666}
-.stat-box .stat-value{font-size:13px;font-weight:500}
-.stat-box .stat-value.green{color:#34d399}
-.stat-box .stat-value.yellow{color:#fbbf24}
-.channel-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.channel-tag{padding:2px 8px;background:rgba(255,255,255,0.05);border-radius:4px;font-size:10px;color:#9ca3af;text-transform:uppercase}
-.channel-tag.monetized{background:rgba(16,185,129,0.1);color:#34d399}
-.viral-bar{border-top:1px solid rgba(255,255,255,0.05);padding-top:12px}
-.viral-bar .header{display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px}
-.viral-bar .header span:last-child{color:#a78bfa;font-weight:500}
-.viral-bar .bar{height:5px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden}
-.viral-bar .bar-fill{height:100%;background:linear-gradient(to right,#8b5cf6,#06b6d4);border-radius:3px}
-.filters-panel{background:#12131a;border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px;margin-bottom:20px}
-.filter-group{margin-bottom:15px}
-.filter-group:last-child{margin-bottom:0}
-.filter-group label{font-size:12px;color:#9ca3af;display:block;margin-bottom:8px}
-.filter-group label span{color:#fff}
-.filter-btns{display:flex;gap:8px;flex-wrap:wrap}
-.filter-btns button{padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#9ca3af;font-size:12px;cursor:pointer;transition:all 0.2s}
-.filter-btns button.active{background:rgba(139,92,246,0.15);color:#c4b5fd;border-color:rgba(139,92,246,0.3)}
-input[type=range]{width:100%;height:6px;-webkit-appearance:none;background:rgba(255,255,255,0.05);border-radius:3px;outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#8b5cf6;cursor:pointer}
-.compare-table{width:100%;border-collapse:collapse;background:#12131a;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.05)}
-.compare-table th,.compare-table td{padding:12px 20px;text-align:center;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.05)}
-.compare-table th:first-child,.compare-table td:first-child{text-align:left;color:#9ca3af}
-.compare-table th{text-transform:capitalize;font-weight:500}
-.compare-table tr:last-child td{border-bottom:none}
-.best{color:#34d399;font-weight:600}
-.ai-verdict{background:linear-gradient(to right,rgba(139,92,246,0.08),rgba(6,182,212,0.08));border:1px solid rgba(139,92,246,0.2);border-radius:16px;padding:24px;margin-top:20px}
-.ai-verdict h4{font-size:16px;margin-bottom:8px}
-.ai-verdict p{color:#d1d5db;font-size:14px;line-height:1.6}
-.chat-container{background:#12131a;border:1px solid rgba(255,255,255,0.05);border-radius:16px;overflow:hidden;max-width:700px;margin:0 auto}
-.chat-messages{height:450px;overflow-y:auto;padding:20px}
-.chat-msg{display:flex;gap:12px;margin-bottom:16px}
-.chat-msg.user{flex-direction:row-reverse}
-.chat-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.chat-msg.ai .chat-avatar{background:rgba(139,92,246,0.15)}
-.chat-msg.user .chat-avatar{background:rgba(6,182,212,0.15)}
-.chat-bubble{padding:12px 16px;border-radius:16px;font-size:13px;color:#d1d5db;white-space:pre-line;max-width:80%;line-height:1.5}
-.chat-msg.ai .chat-bubble{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05)}
-.chat-msg.user .chat-bubble{background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.15)}
-.chat-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chat-suggestions button{padding:6px 12px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.15);border-radius:20px;color:#c4b5fd;font-size:11px;cursor:pointer}
-.chat-suggestions button:hover{background:rgba(139,92,246,0.15)}
-.chat-input{border-top:1px solid rgba(255,255,255,0.05);padding:16px;display:flex;gap:8px}
-.chat-input input{flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 16px;color:#fff;outline:none;font-size:13px}
-.chat-input input:focus{border-color:rgba(139,92,246,0.3)}
-.chat-input button{padding:12px 16px;background:#7c3aed;border:none;border-radius:12px;color:#fff;cursor:pointer;font-size:16px}
-.empty-state{text-align:center;padding:60px 20px}
-.empty-state .emoji{font-size:48px;margin-bottom:16px}
-.empty-state p{color:#666}
-.hidden{display:none}
-.selected-niches{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px}
-.niche-chip{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#12131a;border:1px solid rgba(255,255,255,0.1);border-radius:12px;font-size:13px}
-.niche-chip.winner{background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2)}
-.niche-chip .dot{width:10px;height:10px;border-radius:50%}
-.niche-chip .remove{background:none;border:none;color:#666;cursor:pointer;font-size:16px;padding:0 4px}
-.niche-chip .remove:hover{color:#fff}
-.saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.saved-card{background:#12131a;border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:20px}
-.saved-card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
-.saved-card h4{font-size:16px;text-transform:capitalize}
-.saved-card .score{font-size:13px;font-weight:bold}
-.saved-card .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.saved-card .stat{text-align:center;background:rgba(255,255,255,0.03);border-radius:8px;padding:8px}
-.saved-card .stat .s-label{font-size:10px;color:#666}
-.saved-card .stat .s-value{font-size:13px;font-weight:500}
-.delete-btn{background:none;border:none;color:#666;cursor:pointer;font-size:16px}
-.delete-btn:hover{color:#ef4444}
-@media(max-width:768px){
-nav{display:none}
-.section-title h2{font-size:28px}
-.score-card-inner{flex-direction:column;text-align:center}
-.channels-grid{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-<header>
-<div class="container header-inner">
-<div class="logo">
-<span class="logo-icon">📡</span>
-<div>
-<h1>NicheRadar</h1>
-<p>YouTube Niche Scanner</p>
-</div>
-</div>
-<nav id="nav"></nav>
-</div>
-</header>
-<main>
-<div class="container" id="app"></div>
-</main>
+main{padding:30px 0}h2.t{font-size:32px;text-align:center;margin-bottom:8px;background:linear-gradient(to right,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;color:#9ca3af;margin-bottom:30px}
+.sb{max-width:600px;margin:0 auto 30px}.si{display:flex;align-items:center;background:#12131a;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
+.si input{flex:1;background:0;border:0;padding:16px;color:#fff;font-size:16px;outline:none}.si input::placeholder{color:#666}
+.si button{margin:6px;padding:12px 20px;background:linear-gradient(to right,#7c3aed,#9333ea);border:0;border-radius:12px;color:#fff;font-weight:600;cursor:pointer}
+.qt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.qt button{padding:6px 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;color:#9ca3af;font-size:12px;cursor:pointer}
+.sc{padding:24px;border-radius:16px;border:1px solid;margin-bottom:20px}.sc.g{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.2)}.sc.y{background:rgba(234,179,8,.08);border-color:rgba(234,179,8,.2)}.sc.o{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.2)}
+.sci{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center}
+.scn{font-size:48px;font-weight:bold}.scl{font-size:11px;color:#9ca3af}
+.si2{flex:1;min-width:200px}.si2 h3{font-size:22px;margin-bottom:8px;text-transform:capitalize}.si2 .m{display:flex;flex-wrap:wrap;gap:10px;color:#d1d5db;font-size:13px}
+.svbtn{margin-top:12px;padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#d1d5db;cursor:pointer;font-size:13px}
+.svbtn.s{background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.3);color:#c4b5fd}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+.mc{background:#12131a;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:14px}.mc .v{font-size:22px;font-weight:bold}.mc .l{font-size:10px;color:#666;margin-top:4px}
+.mc .b{height:4px;background:rgba(255,255,255,.05);border-radius:2px;margin-top:6px;overflow:hidden}.mc .bf{height:100%;background:linear-gradient(to right,#8b5cf6,#06b6d4);border-radius:2px}
+.rs{background:#12131a;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:16px;margin-bottom:20px}.rs h4{font-size:12px;color:#d1d5db;margin-bottom:10px}
+.rs .tags{display:flex;flex-wrap:wrap;gap:6px}.rs .tag{padding:5px 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;font-size:12px;color:#d1d5db}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cc{background:#12131a;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:16px}.cc:hover{border-color:rgba(139,92,246,.2)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ca{width:40px;height:40px;background:rgba(255,255,255,.05);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.cn{font-size:13px;font-weight:500}.ch2{font-size:10px;color:#666}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.cb{background:rgba(255,255,255,.03);border-radius:6px;padding:8px}.cb .cl{font-size:9px;color:#666}.cb .cv{font-size:12px;font-weight:500}.cv.gr{color:#34d399}.cv.yl{color:#fbbf24}
+.ct{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}.ct span{padding:2px 6px;background:rgba(255,255,255,.05);border-radius:4px;font-size:9px;color:#9ca3af;text-transform:uppercase}
+.ct .mon{background:rgba(16,185,129,.1);color:#34d399}
+.vb{border-top:1px solid rgba(255,255,255,.05);padding-top:10px}.vb .vh{display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px}.vb .vh span:last-child{color:#a78bfa}
+.vb .bar{height:4px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden}.vb .bar .fill{height:100%;background:linear-gradient(to right,#8b5cf6,#06b6d4);border-radius:2px}
+.fp{background:#12131a;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:16px;margin-bottom:16px}
+.fg{margin-bottom:12px}.fg:last-child{margin-bottom:0}.fg label{font-size:11px;color:#9ca3af;display:block;margin-bottom:6px}
+.fb{display:flex;gap:6px;flex-wrap:wrap}.fb button{padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#9ca3af;font-size:11px;cursor:pointer}
+.fb button.a{background:rgba(139,92,246,.15);color:#c4b5fd;border-color:rgba(139,92,246,.3)}
+input[type=range]{width:100%;height:5px;-webkit-appearance:none;background:rgba(255,255,255,.05);border-radius:3px;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#8b5cf6;cursor:pointer}
+table.ct2{width:100%;border-collapse:collapse;background:#12131a;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.05)}
+table.ct2 th,table.ct2 td{padding:10px 16px;text-align:center;font-size:12px;border-bottom:1px solid rgba(255,255,255,.05)}
+table.ct2 th:first-child,table.ct2 td:first-child{text-align:left;color:#9ca3af}table.ct2 tr:last-child td{border-bottom:0}.best{color:#34d399;font-weight:600}
+.aiv{background:linear-gradient(to right,rgba(139,92,246,.08),rgba(6,182,212,.08));border:1px solid rgba(139,92,246,.2);border-radius:16px;padding:20px;margin-top:16px}
+.aiv h4{font-size:15px;margin-bottom:6px}.aiv p{color:#d1d5db;font-size:13px;line-height:1.5}
+.chc{background:#12131a;border:1px solid rgba(255,255,255,.05);border-radius:16px;overflow:hidden;max-width:700px;margin:0 auto}
+.chm{height:400px;overflow-y:auto;padding:16px}.cm{display:flex;gap:10px;margin-bottom:12px}.cm.u{flex-direction:row-reverse}
+.cma{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.cm.ai .cma{background:rgba(139,92,246,.15)}.cm.u .cma{background:rgba(6,182,212,.15)}
+.cmb{padding:10px 14px;border-radius:14px;font-size:12px;color:#d1d5db;white-space:pre-line;max-width:80%;line-height:1.4}
+.cm.ai .cmb{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}.cm.u .cmb{background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.15)}
+.csg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.csg button{padding:4px 10px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.15);border-radius:16px;color:#c4b5fd;font-size:10px;cursor:pointer}
+.chi{border-top:1px solid rgba(255,255,255,.05);padding:12px;display:flex;gap:6px}
+.chi input{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;color:#fff;outline:none;font-size:12px}
+.chi button{padding:10px 14px;background:#7c3aed;border:0;border-radius:10px;color:#fff;cursor:pointer}
+.es{text-align:center;padding:50px 20px}.es .e{font-size:40px;margin-bottom:12px}.es p{color:#666}
+.nc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.ncp{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#12131a;border:1px solid rgba(255,255,255,.1);border-radius:10px;font-size:12px}
+.ncp.w{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.2)}.ncp .dot{width:8px;height:8px;border-radius:50%}.ncp .rm{background:0;border:0;color:#666;cursor:pointer;font-size:14px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.scd{background:#12131a;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:16px}
+.scd .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}.scd h4{font-size:14px;text-transform:capitalize}
+.scd .sts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.scd .st{text-align:center;background:rgba(255,255,255,.03);border-radius:6px;padding:6px}
+.scd .st .sl{font-size:9px;color:#666}.scd .st .sv{font-size:12px;font-weight:500}
+.db{background:0;border:0;color:#666;cursor:pointer;font-size:14px}.db:hover{color:#ef4444}
+@media(max-width:768px){nav{display:none}.cg{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="c hi"><div class="logo"><span style="font-size:24px">📡</span><div><h1>NicheRadar</h1><p>YouTube Niche Scanner</p></div></div><nav id="nav"></nav></div></header>
+<main><div class="c" id="app"></div></main>
 <script>
-// ===== DATA =====
-const channels=[
-{id:'1',name:'Zen Meditation Hub',handle:'@zenmeditationhub',avatar:'🧘',subscribers:2340,avgViews:85000,days:67,format:'long',niche:'Meditation',rpm:4.2,growth:340,viral:78,updated:'2 min ago',monetized:true},
-{id:'2',name:'AI News Daily',handle:'@ainewsdaily',avatar:'🤖',subscribers:8900,avgViews:120000,days:45,format:'both',niche:'AI & Tech',rpm:6.8,growth:890,viral:92,updated:'1 min ago',monetized:true},
-{id:'3',name:'Crypto Simplified',handle:'@cryptosimplified',avatar:'💰',subscribers:5400,avgViews:95000,days:89,format:'long',niche:'Crypto',rpm:8.5,growth:120,viral:65,updated:'5 min ago',monetized:true},
-{id:'4',name:'Lo-Fi Beats Studio',handle:'@lofibeatsstudio',avatar:'🎵',subscribers:1200,avgViews:150000,days:34,format:'long',niche:'Lo-Fi Music',rpm:2.1,growth:1200,viral:88,updated:'30 sec ago',monetized:false},
-{id:'5',name:'History Uncovered',handle:'@historyuncovered',avatar:'📜',subscribers:34000,avgViews:200000,days:150,format:'long',niche:'History',rpm:5.6,growth:56,viral:72,updated:'10 min ago',monetized:true},
-{id:'6',name:'Space Wonders',handle:'@spacewonders',avatar:'🚀',subscribers:7800,avgViews:180000,days:78,format:'long',niche:'Space & Science',rpm:4.8,growth:450,viral:85,updated:'3 min ago',monetized:true},
-{id:'7',name:'Quick Recipes',handle:'@quickrecipes',avatar:'🍳',subscribers:45000,avgViews:320000,days:120,format:'short',niche:'Cooking',rpm:3.2,growth:230,viral:76,updated:'7 min ago',monetized:true},
-{id:'8',name:'Fitness at Home',handle:'@fitnessathome',avatar:'💪',subscribers:3200,avgViews:110000,days:56,format:'both',niche:'Fitness',rpm:3.8,growth:670,viral:81,updated:'4 min ago',monetized:false},
-{id:'9',name:'True Crime Files',handle:'@truecrimefiles',avatar:'🔍',subscribers:18000,avgViews:250000,days:95,format:'long',niche:'True Crime',rpm:3.4,growth:180,viral:69,updated:'15 min ago',monetized:true},
-{id:'10',name:'Minecraft Mastery',handle:'@minecraftmastery',avatar:'⛏️',subscribers:5600,avgViews:140000,days:42,format:'both',niche:'Gaming',rpm:2.8,growth:780,viral:83,updated:'2 min ago',monetized:true},
-{id:'11',name:'Personal Finance Pro',handle:'@pfinancepro',avatar:'📊',subscribers:9200,avgViews:160000,days:110,format:'long',niche:'Finance',rpm:12.4,growth:95,viral:58,updated:'20 min ago',monetized:true},
-{id:'12',name:'Travel Diaries',handle:'@traveldiaries',avatar:'✈️',subscribers:6700,avgViews:190000,days:88,format:'long',niche:'Travel',rpm:4.1,growth:310,viral:74,updated:'8 min ago',monetized:true}
+var CH=[
+{id:'1',n:'Zen Meditation Hub',h:'@zenmeditationhub',a:'🧘',s:2340,v:85000,d:67,f:'long',ni:'Meditation',r:4.2,g:340,vi:78,u:'2 min ago',m:1},
+{id:'2',n:'AI News Daily',h:'@ainewsdaily',a:'🤖',s:8900,v:120000,d:45,f:'both',ni:'AI & Tech',r:6.8,g:890,vi:92,u:'1 min ago',m:1},
+{id:'3',n:'Crypto Simplified',h:'@cryptosimplified',a:'💰',s:5400,v:95000,d:89,f:'long',ni:'Crypto',r:8.5,g:120,vi:65,u:'5 min ago',m:1},
+{id:'4',n:'Lo-Fi Beats Studio',h:'@lofibeatsstudio',a:'🎵',s:1200,v:150000,d:34,f:'long',ni:'Lo-Fi Music',r:2.1,g:1200,vi:88,u:'30 sec ago',m:0},
+{id:'5',n:'History Uncovered',h:'@historyuncovered',a:'📜',s:34000,v:200000,d:150,f:'long',ni:'History',r:5.6,g:56,vi:72,u:'10 min ago',m:1},
+{id:'6',n:'Space Wonders',h:'@spacewonders',a:'🚀',s:7800,v:180000,d:78,f:'long',ni:'Space & Science',r:4.8,g:450,vi:85,u:'3 min ago',m:1},
+{id:'7',n:'Quick Recipes',h:'@quickrecipes',a:'🍳',s:45000,v:320000,d:120,f:'short',ni:'Cooking',r:3.2,g:230,vi:76,u:'7 min ago',m:1},
+{id:'8',n:'Fitness at Home',h:'@fitnessathome',a:'💪',s:3200,v:110000,d:56,f:'both',ni:'Fitness',r:3.8,g:670,vi:81,u:'4 min ago',m:0},
+{id:'9',n:'True Crime Files',h:'@truecrimefiles',a:'🔍',s:18000,v:250000,d:95,f:'long',ni:'True Crime',r:3.4,g:180,vi:69,u:'15 min ago',m:1},
+{id:'10',n:'Minecraft Mastery',h:'@minecraftmastery',a:'⛏️',s:5600,v:140000,d:42,f:'both',ni:'Gaming',r:2.8,g:780,vi:83,u:'2 min ago',m:1},
+{id:'11',n:'Personal Finance Pro',h:'@pfinancepro',a:'📊',s:9200,v:160000,d:110,f:'long',ni:'Finance',r:12.4,g:95,vi:58,u:'20 min ago',m:1},
+{id:'12',n:'Travel Diaries',h:'@traveldiaries',a:'✈️',s:6700,v:190000,d:88,f:'long',ni:'Travel',r:4.1,g:310,vi:74,u:'8 min ago',m:1}
 ];
-
-const niches={
-meditation:{overall:82,demand:78,competition:35,growth:85,monetization:6,freshness:72,viral:78,rpm:{min:3.2,max:5.8},searches:['guided meditation','sleep meditation','morning meditation','meditation for beginners']},
-ai:{overall:91,demand:95,competition:62,growth:98,monetization:8,freshness:95,viral:92,rpm:{min:5.5,max:9.2},searches:['AI tools','ChatGPT tutorials','AI news','machine learning']},
-crypto:{overall:68,demand:72,competition:78,growth:55,monetization:9,freshness:45,viral:65,rpm:{min:7,max:14},searches:['bitcoin news','crypto trading','altcoins','defi']},
-'lo-fi':{overall:76,demand:82,competition:28,growth:90,monetization:4,freshness:88,viral:88,rpm:{min:1.5,max:3},searches:['lo-fi beats','study music','chill music','lo-fi hip hop']},
-history:{overall:74,demand:70,competition:55,growth:60,monetization:7,freshness:50,viral:72,rpm:{min:4,max:7.5},searches:['ancient history','world war','historical documentaries']},
-space:{overall:85,demand:80,competition:42,growth:88,monetization:6,freshness:75,viral:85,rpm:{min:3.8,max:6.5},searches:['space exploration','nasa news','mars mission','black holes']},
-cooking:{overall:71,demand:88,competition:82,growth:45,monetization:5,freshness:40,viral:76,rpm:{min:2.5,max:4.5},searches:['easy recipes','meal prep','quick dinner','healthy cooking']},
-fitness:{overall:73,demand:85,competition:75,growth:58,monetization:6,freshness:55,viral:81,rpm:{min:3,max:5.5},searches:['home workout','weight loss','yoga','hiit workout']},
-'true crime':{overall:65,demand:75,competition:68,growth:40,monetization:5,freshness:35,viral:69,rpm:{min:2.8,max:4.8},searches:['unsolved mysteries','cold cases','criminal psychology']},
-gaming:{overall:69,demand:90,competition:88,growth:50,monetization:4,freshness:60,viral:83,rpm:{min:2,max:4},searches:['minecraft','roblox','fortnite','gaming news']},
-finance:{overall:79,demand:75,competition:65,growth:62,monetization:10,freshness:58,viral:58,rpm:{min:8,max:15},searches:['personal finance','investing','passive income','budgeting']},
-travel:{overall:72,demand:78,competition:60,growth:55,monetization:5,freshness:65,viral:74,rpm:{min:3,max:5.5},searches:['travel vlog','budget travel','travel tips','solo travel']}
+var NI={
+meditation:{o:82,d:78,c:35,g:85,m:6,f:72,vi:78,rp:{a:3.2,b:5.8},sr:['guided meditation','sleep meditation','morning meditation']},
+ai:{o:91,d:95,c:62,g:98,m:8,f:95,vi:92,rp:{a:5.5,b:9.2},sr:['AI tools','ChatGPT tutorials','AI news']},
+crypto:{o:68,d:72,c:78,g:55,m:9,f:45,vi:65,rp:{a:7,b:14},sr:['bitcoin news','crypto trading','altcoins']},
+'lo-fi':{o:76,d:82,c:28,g:90,m:4,f:88,vi:88,rp:{a:1.5,b:3},sr:['lo-fi beats','study music','chill music']},
+history:{o:74,d:70,c:55,g:60,m:7,f:50,vi:72,rp:{a:4,b:7.5},sr:['ancient history','world war','documentaries']},
+space:{o:85,d:80,c:42,g:88,m:6,f:75,vi:85,rp:{a:3.8,b:6.5},sr:['space exploration','nasa news','mars']},
+cooking:{o:71,d:88,c:82,g:45,m:5,f:40,vi:76,rp:{a:2.5,b:4.5},sr:['easy recipes','meal prep','quick dinner']},
+fitness:{o:73,d:85,c:75,g:58,m:6,f:55,vi:81,rp:{a:3,b:5.5},sr:['home workout','weight loss','yoga']},
+'true crime':{o:65,d:75,c:68,g:40,m:5,f:35,vi:69,rp:{a:2.8,b:4.8},sr:['unsolved mysteries','cold cases']},
+gaming:{o:69,d:90,c:88,g:50,m:4,f:60,vi:83,rp:{a:2,b:4},sr:['minecraft','roblox','fortnite']},
+finance:{o:79,d:75,c:65,g:62,m:10,f:58,vi:58,rp:{a:8,b:15},sr:['personal finance','investing','passive income']},
+travel:{o:72,d:78,c:60,g:55,m:5,f:65,vi:74,rp:{a:3,b:5.5},sr:['travel vlog','budget travel','solo travel']}
 };
-
-// ===== STATE =====
-let state={tab:'scan',saved:[],scanResult:null,scanning:false,formatFilter:'all',sortBy:'growth',maxSubs:100000,compareNiches:[],chatMessages:[{role:'ai',text:"Hello! I'm your AI YouTube strategist.\n\nI can help you:\n• Find profitable niches\n• Analyze competition\n• Suggest content ideas\n\nWhat would you like to explore?",suggestions:['Find a niche for beginners','What are trending niches?','Best RPM niches','Low competition niches']}],chatTyping:false};
-
-// ===== HELPERS =====
-function fmt(n){if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return n.toString()}
-function scoreColor(s){return s>=75?'#34d399':s>=50?'#fbbf24':s>=25?'#fb923c':'#f87171'}
-function scoreBg(s){return s>=75?'excellent':s>=50?'good':'challenging'}
-function scoreLabel(s){return s>=75?'Excellent':s>=50?'Good':s>=25?'Challenging':'Avoid'}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-
-// ===== NAV =====
-function renderNav(){
-const tabs=[{id:'scan',label:'Quick Scan',icon:'🔍'},{id:'feed',label:'Live Feed',icon:'📡'},{id:'compare',label:'Compare',icon:'⚔️'},{id:'saved',label:'Saved',icon:'💾'},{id:'ai',label:'AI Advisor',icon:'🤖'}];
-document.getElementById('nav').innerHTML=tabs.map(t=>`<button class="${state.tab===t.id?'active':''}" onclick="setTab('${t.id}')">${t.icon} ${t.label}${t.id==='saved'&&state.saved.length?`<span class="badge">${state.saved.length}</span>`:''}${t.id==='feed'?'<span class="live-dot" style="margin-left:4px"></span>':''}</button>`).join('');
-}
-
-function setTab(t){state.tab=t;renderNav();render()}
-
-// ===== RENDER =====
-function render(){
-const app=document.getElementById('app');
-if(state.tab==='scan')app.innerHTML=renderScan();
-else if(state.tab==='feed')app.innerHTML=renderFeed();
-else if(state.tab==='compare')app.innerHTML=renderCompare();
-else if(state.tab==='saved')app.innerHTML=renderSaved();
-else if(state.tab==='ai')app.innerHTML=renderAI();
-}
-
-// ===== SCAN =====
-function renderScan(){
-const examples=['meditation','AI tools','crypto','lo-fi','space','fitness','gaming','finance'];
-let result='';
-if(state.scanning){result='<div class="empty-state"><div class="emoji" style="animation:spin 1s linear infinite;display:inline-block">🔄</div><p style="color:#9ca3af;margin-top:10px">Analyzing niche data...</p></div>'}
-else if(state.scanResult){
-const r=state.scanResult;const s=r.score;const c=scoreColor(s.overall);const circ=2*Math.PI*56;const offset=circ*(1-s.overall/100);
-result=`
-<div class="score-card ${scoreBg(s.overall)}">
-<div class="score-card-inner">
-<div class="score-circle">
-<svg width="130" height="130"><circle cx="65" cy="65" r="56" fill="none" stroke-width="8" class="bg" stroke="rgba(255,255,255,0.05)"/><circle cx="65" cy="65" r="56" fill="none" stroke-width="8" class="fg" stroke="${c}" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/></svg>
-<div class="score-value"><span class="num" style="color:${c}">${s.overall}</span><span class="label">${scoreLabel(s.overall)}</span></div>
-</div>
-<div class="score-info">
-<h3>${esc(r.niche)}</h3>
-<div class="meta">
-<span>💰 RPM: $${s.rpm.min}–$${s.rpm.max}</span>
-<span>🎯 Demand: ${s.demand}/100</span>
-<span>🚀 Growth: ${s.growth}/100</span>
-</div>
-<button class="save-btn ${state.saved.includes(r.niche)?'saved':''}" onclick="toggleSave('${esc(r.niche)}')">${state.saved.includes(r.niche)?'✓ Saved':'💾 Save'}</button>
-</div>
-</div>
-</div>
-<div class="metrics-grid">
-${[{l:'Demand',v:s.demand,c:'#60a5fa'},{l:'Competition',v:s.competition,c:'#f87171'},{l:'Growth',v:s.growth,c:'#34d399'},{l:'Monetization',v:s.monetization*10,c:'#fbbf24'},{l:'Freshness',v:s.freshness,c:'#22d3ee'},{l:'Viral Potential',v:s.viral,c:'#a78bfa'}].map(m=>`<div class="metric-card"><div class="value" style="color:${m.c}">${m.v}</div><div class="label">${m.l}</div><div class="bar"><div class="bar-fill" style="width:${m.v}%"></div></div></div>`).join('')}
-</div>
-<div class="related-searches"><h4>Related Searches</h4><div class="tags">${s.searches.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`;
-}else{result='<div class="empty-state"><div class="emoji">🔍</div><p>Enter a topic above to scan its potential</p></div>'}
-
-return `<div class="section-title"><h2>Quick Scan</h2><p>Enter a topic or niche idea. Get a viability score from 0 to 100.</p></div>
-<div class="search-box">
-<div class="search-input">
-<span>🔍</span>
-<input type="text" id="scanInput" placeholder="Enter a niche (e.g., meditation, AI tools, crypto...)" onkeydown="if(event.key==='Enter')doScan()">
-<button onclick="doScan()" ${state.scanning?'disabled':''}>${state.scanning?'⟳':'Scan'}</button>
-</div>
-<div class="quick-tags">${examples.map(e=>`<button onclick="setQuery('${e}')">${e}</button>`).join('')}</div>
-</div>${result}`;
-}
-
-function setQuery(q){document.getElementById('scanInput').value=q}
-
-function doScan(){
-const input=document.getElementById('scanInput');
-const q=input.value.trim().toLowerCase();
-if(!q)return;
-state.scanning=true;render();
-setTimeout(()=>{
-const found=Object.entries(niches).find(([k])=>q.includes(k)||k.includes(q));
-if(found){state.scanResult={niche:found[0],score:found[1]}}
-else{const h=q.split('').reduce((a,b)=>a+b.charCodeAt(0),0);state.scanResult={niche:q,score:{overall:40+(h%50),demand:50+(h%40),competition:30+(h%50),growth:40+(h%45),monetization:3+(h%7),freshness:30+(h%50),viral:40+(h%40),rpm:{min:2+(h%3),max:5+(h%8)},searches:[q+' tutorial',q+' for beginners','best '+q]}}}
-state.scanning=false;render();
-},1500);
-}
-
-// ===== FEED =====
-function renderFeed(){
-let filtered=channels.filter(c=>{
-if(state.formatFilter!=='all'&&c.format!==state.formatFilter)return false;
-if(c.subscribers>state.maxSubs)return false;
-return true;
-});
-filtered.sort((a,b)=>{if(state.sortBy==='growth')return b.growth-a.growth;if(state.sortBy==='views')return b.avgViews-a.avgViews;return b.viral-a.viral});
-
-return `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px">
-<div><h2 style="font-size:24px;font-weight:bold;display:flex;align-items:center;gap:10px">Live Feed <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:20px;font-size:11px;color:#f87171"><span class="live-dot"></span>LIVE</span></h2>
-<p style="color:#666;font-size:13px;margin-top:4px">Real-time discovery of breakout channels</p></div></div>
-<div class="filters-panel">
-<div class="filter-group"><label>Format</label><div class="filter-btns">${['all','long','short','both'].map(f=>`<button class="${state.formatFilter===f?'active':''}" onclick="state.formatFilter='${f}';render()">${f}</button>`).join('')}</div></div>
-<div class="filter-group"><label>Max Subscribers: <span>${fmt(state.maxSubs)}</span></label><input type="range" min="1000" max="100000" step="1000" value="${state.maxSubs}" oninput="state.maxSubs=Number(this.value);render()"></div>
-<div class="filter-group"><label>Sort by</label><div class="filter-btns">${[{id:'growth',l:'📈 Growth'},{id:'views',l:'👁️ Views'},{id:'viral',l:'🔥 Viral'}].map(o=>`<button class="${state.sortBy===o.id?'active':''}" onclick="state.sortBy='${o.id}';render()">${o.l}</button>`).join('')}</div></div>
-</div>
-<div class="channels-grid">${filtered.map(c=>`<div class="channel-card">
-<div class="channel-header"><div class="channel-info"><div class="channel-avatar">${c.avatar}</div><div><div class="channel-name">${esc(c.name)}</div><div class="channel-handle">${c.handle}</div></div></div>
-<button class="delete-btn" onclick="toggleSave('${c.id}')" title="Save">${state.saved.includes(c.id)?'✓':'💾'}</button></div>
-<div class="channel-stats">
-<div class="stat-box"><div class="stat-label">Subscribers</div><div class="stat-value">${fmt(c.subscribers)}</div></div>
-<div class="stat-box"><div class="stat-label">Avg Views</div><div class="stat-value">${fmt(c.avgViews)}</div></div>
-<div class="stat-box"><div class="stat-label">Growth</div><div class="stat-value green">+${c.growth}%</div></div>
-<div class="stat-box"><div class="stat-label">RPM</div><div class="stat-value yellow">$${c.rpm}</div></div>
-</div>
-<div class="channel-tags"><span class="channel-tag">${c.format}</span><span class="channel-tag">${c.days}d old</span>${c.monetized?'<span class="channel-tag monetized">💰 Monetized</span>':''}</div>
-<div class="viral-bar"><div class="header"><span>Viral Score</span><span>${c.viral}/100</span></div><div class="bar"><div class="bar-fill" style="width:${c.viral}%"></div></div></div>
-</div>`).join('')}</div>`;
-}
-
-// ===== COMPARE =====
-function renderCompare(){
-const available=Object.keys(niches).filter(n=>!state.compareNiches.includes(n));
-const colors=['#8b5cf6','#06b6d4','#f59e0b'];
-let content='';
-
-if(state.compareNiches.length>=2){
-const data=state.compareNiches.map(n=>niches[n]);
-const winner=state.compareNiches.reduce((b,c)=>niches[c].overall>niches[b].overall?c:b,state.compareNiches[0]);
-const rows=[{l:'Overall Score',k:'overall',f:v=>v+'/100'},{l:'Demand',k:'demand',f:v=>v+'/100'},{l:'Competition',k:'competition',f:v=>v+'/100',lower:true},{l:'Growth',k:'growth',f:v=>v+'/100'},{l:'Monetization',k:'monetization',f:v=>v+'/10'},{l:'Freshness',k:'freshness',f:v=>v+'/100'},{l:'Viral Potential',k:'viral',f:v=>v+'/100'}];
-
-content=`<div class="selected-niches">${state.compareNiches.map((n,i)=>{const isW=n===winner;return`<div class="niche-chip ${isW?'winner':''}"><span class="dot" style="background:${colors[i]}"></span><span style="text-transform:capitalize">${n}</span><span style="font-weight:bold;color:${scoreColor(niches[n].overall)}">${niches[n].overall}</span>${isW?'🏆':''}<button class="remove" onclick="removeCompare('${n}')">×</button></div>`}).join('')}</div>
-<table class="compare-table"><thead><tr><th>Metric</th>${state.compareNiches.map((n,i)=>`<th style="color:${colors[i]};text-transform:capitalize">${n}</th>`).join('')}</tr></thead><tbody>
-${rows.map(r=>{const vals=data.map(d=>d[r.k]);const best=r.lower?Math.min(...vals):Math.max(...vals);return`<tr><td>${r.l}</td>${data.map((d,i)=>`<td class="${d[r.k]===best?'best':''}">${r.f(d[r.k])}${d[r.k]===best&&data.length>1?' ★':''}</td>`).join('')}</tr>`}).join('')}
-</tbody></table>
-<div class="ai-verdict"><div style="display:flex;gap:15px;align-items:flex-start"><span style="font-size:28px">🤖</span><div><h4>AI Verdict</h4><p>Based on the analysis, <strong style="color:#a78bfa;text-transform:capitalize">${winner}</strong> is the stronger choice with a score of <strong style="color:#34d399">${niches[winner].overall}/100</strong>.${niches[winner].competition<50?' It has relatively low competition, making it easier for new channels to break through.':' However, competition is high.'}${niches[winner].growth>70?' The niche shows strong growth momentum.':''} Estimated RPM of $${niches[winner].rpm.min}–$${niches[winner].rpm.max} indicates ${niches[winner].monetization>6?'strong':'moderate'} monetization potential.</p></div></div></div>`;
-}else if(state.compareNiches.length===1){
-content=`<div class="selected-niches">${state.compareNiches.map((n,i)=>`<div class="niche-chip"><span class="dot" style="background:${colors[i]}"></span><span style="text-transform:capitalize">${n}</span><span style="font-weight:bold;color:${scoreColor(niches[n].overall)}">${niches[n].overall}</span><button class="remove" onclick="removeCompare('${n}')">×</button></div>`).join('')}</div><div class="empty-state"><div class="emoji">👆</div><p>Add one more niche to start comparing</p></div>`;
-}else{
-content=`<div class="empty-state"><div class="emoji">⚔️</div><p>Add at least 2 niches to compare them</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px">${['meditation','ai','crypto','space','fitness','finance'].map(n=>`<button onclick="addCompare('${n}')" style="padding:8px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;color:#9ca3af;cursor:pointer;text-transform:capitalize">+ ${n}</button>`).join('')}</div></div>`;
-}
-
-return `<div class="section-title"><h2>Niche Battle</h2><p>Compare up to 3 niches side by side</p></div>
-<div style="max-width:600px;margin:0 auto 20px">
-<div style="display:flex;gap:8px"><input type="text" id="compareInput" placeholder="Type a niche name..." style="flex:1;background:#12131a;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 16px;color:#fff;outline:none;font-size:13px" onkeydown="if(event.key==='Enter')addCompare(this.value.toLowerCase().trim())">
-<button onclick="addCompare(document.getElementById('compareInput').value.toLowerCase().trim())" style="padding:12px 20px;background:#7c3aed;border:none;border-radius:12px;color:#fff;font-weight:500;cursor:pointer" ${state.compareNiches.length>=3?'disabled':''}>+ Add</button></div>
-<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${available.slice(0,6).map(n=>`<button onclick="addCompare('${n}')" style="padding:5px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;color:#9ca3af;cursor:pointer;font-size:11px;text-transform:capitalize">+ ${n}</button>`).join('')}</div>
-</div>${content}`;
-}
-
-function addCompare(n){if(!n||state.compareNiches.length>=3||state.compareNiches.includes(n)||!niches[n])return;state.compareNiches.push(n);render()}
-function removeCompare(n){state.compareNiches=state.compareNiches.filter(x=>x!==n);render()}
-
-// ===== SAVED =====
-function renderSaved(){
-const savedNicheNames=state.saved.filter(id=>niches[id]);
-const savedChannelIds=state.saved.filter(id=>!niches[id]);
-const savedChannels=channels.filter(c=>savedChannelIds.includes(c.id));
-
-if(state.saved.length===0)return`<div class="section-title"><h2>Saved Items</h2><p>Your collection of saved niches and channels</p></div><div class="empty-state"><div class="emoji">📌</div><p>No saved items yet</p><p style="font-size:12px;color:#555;margin-top:8px">Scan niches or browse the live feed to save items here</p></div>`;
-
-let html=`<div class="section-title"><h2>Saved Items</h2><p>Your collection of saved niches and channels</p></div>`;
-
-if(savedNicheNames.length>0){
-html+=`<h3 style="font-size:16px;margin-bottom:15px">💾 Saved Niches (${savedNicheNames.length})</h3><div class="saved-grid" style="margin-bottom:30px">${savedNicheNames.map(name=>{const s=niches[name];return`<div class="saved-card"><div class="top"><div><h4>${name}</h4><span style="font-size:12px;font-weight:bold;color:${scoreColor(s.overall)}">${s.overall}/100 — ${scoreLabel(s.overall)}</span></div><button class="delete-btn" onclick="toggleSave('${name}')">🗑️</button></div><div class="stats"><div class="stat"><div class="s-label">Demand</div><div class="s-value">${s.demand}</div></div><div class="stat"><div class="s-label">Growth</div><div class="s-value">${s.growth}</div></div><div class="stat"><div class="s-label">RPM</div><div class="s-value">$${s.rpm.min}–$${s.rpm.max}</div></div></div></div>`}).join('')}</div>`;
-}
-
-if(savedChannels.length>0){
-html+=`<h3 style="font-size:16px;margin-bottom:15px">💾 Saved Channels (${savedChannels.length})</h3><div class="saved-grid">${savedChannels.map(c=>`<div class="saved-card"><div class="top"><div style="display:flex;align-items:center;gap:10px"><div class="channel-avatar">${c.avatar}</div><div><div class="channel-name">${esc(c.name)}</div><div class="channel-handle">${c.handle}</div></div></div><button class="delete-btn" onclick="toggleSave('${c.id}')">🗑️</button></div><div class="stats"><div class="stat"><div class="s-label">Subscribers</div><div class="s-value">${fmt(c.subscribers)}</div></div><div class="stat"><div class="s-label">Growth</div><div class="s-value" style="color:#34d399">+${c.growth}%</div></div><div class="stat"><div class="s-label">RPM</div><div class="s-value" style="color:#fbbf24">$${c.rpm}</div></div></div></div>`).join('')}</div>`;
-}
-
-return html;
-}
-
-// ===== AI =====
-function renderAI(){
-return`<div class="section-title"><h2>🤖 AI Advisor</h2><p>Your personal YouTube strategist</p></div>
-<div class="chat-container">
-<div class="chat-messages" id="chatMessages">${state.chatMessages.map(m=>`<div class="chat-msg ${m.role}"><div class="chat-avatar">${m.role==='ai'?'🤖':'👤'}</div><div><div class="chat-bubble">${esc(m.text)}</div>${m.suggestions?`<div class="chat-suggestions">${m.suggestions.map(s=>`<button onclick="sendChat('${esc(s)}')">${s}</button>`).join('')}</div>`:''}</div></div>`).join('')}${state.chatTyping?'<div class="chat-msg ai"><div class="chat-avatar">🤖</div><div class="chat-bubble" style="display:flex;gap:4px"><span style="animation:pulse 0.6s infinite">●</span><span style="animation:pulse 0.6s infinite 0.15s">●</span><span style="animation:pulse 0.6s infinite 0.3s">●</span></div></div>':''}</div>
-<div class="chat-input"><input type="text" id="chatInput" placeholder="Ask me anything about YouTube niches..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">📤</button></div>
-</div>`;
-}
-
-function sendChat(text){
-const input=document.getElementById('chatInput');
-const msg=text||input.value.trim();
-if(!msg)return;
-state.chatMessages.push({role:'user',text:msg});
-if(input)input.value='';
-state.chatTyping=true;render();
-scrollChat();
-setTimeout(()=>{
-const lower=msg.toLowerCase();
-let resp,sugs;
-if(lower.includes('beginner')||lower.includes('start')){resp="For beginners, I recommend:\n\n🥇 Lo-Fi Music (Score: 76) — Low competition, high growth\n🥈 Space & Science (Score: 85) — Evergreen content\n🥉 Meditation (Score: 82) — Growing demand\n\nPro tip: Start with a niche where you can publish consistently (3-5 videos/week).";sugs=['Tell me more about Lo-Fi','How to start?','What about AI niches?']}
-else if(lower.includes('trend')){resp="Hottest trending niches:\n\n🔥 AI Tools — Growth: +420%\n🔥 Faceless YouTube — Growth: +280%\n🔥 Solar Energy — Growth: +195%\n🔥 AI Music — Growth: +340%\n\nWarning: Trending niches attract competition fast!";sugs=['Analyze AI Tools','Show AI channels','What next?']}
-else if(lower.includes('rpm')||lower.includes('money')){resp="Highest RPM niches:\n\n💰 Personal Finance — $8–$15 RPM\n💰 Crypto — $7–$14 RPM\n💰 Tech Reviews — $5.5–$9.2 RPM\n💰 Real Estate — $4.8–$12.8 RPM\n\nNote: High RPM often means high competition.";sugs=['Best balance?','How to increase RPM?','Show finance channels']}
-else if(lower.includes('low')||lower.includes('competition')){resp="Low-competition niches:\n\n🎯 Lo-Fi Music — Competition: 28/100\n🎯 Space & Science — Competition: 42/100\n🎯 Meditation — Competition: 35/100\n🎯 Niche History — Competition: 42/100\n\nStrategy: Pick one, create 20-30 videos consistently.";sugs=['Best for faceless?','How long to monetize?','Compare these']}
-else{resp=`Based on "${msg}", here's what I found:\n\n• Check demand: Is there an active audience?\n• Check competition: How saturated is the space?\n• Check monetization: Can you earn from ads/sponsors?\n\nUse Quick Scan to check viability score, then Compare with alternatives.`;sugs=['Find a niche for beginners','Trending niches?','Best RPM niches','Low competition']}
-state.chatMessages.push({role:'ai',text:resp,suggestions:sugs});
-state.chatTyping=false;render();scrollChat();
-},1500);
-}
-
-function scrollChat(){setTimeout(()=>{const el=document.getElementById('chatMessages');if(el)el.scrollTop=el.scrollHeight},50)}
-
-// ===== SAVE =====
-function toggleSave(id){
-if(state.saved.includes(id))state.saved=state.saved.filter(x=>x!==id);
-else state.saved.push(id);
-renderNav();render();
-}
-
-// ===== INIT =====
-renderNav();render();
-</script>
-</body>
-</html>
+var S={tab:'scan',sv:[],res:null,sc:false,ff:'all',sb:'growth',ms:100000,cn:[],cm:[{r:'ai',t:"Hello! I'm your AI YouTube strategist.\n\nI can help you:\n- Find profitable niches\n- Analyze competition\n- Suggest content ideas\n\nWhat would you like?",sg:['Find a niche for beginners','Trending niches?','Best RPM niches','Low competition']}]},ct:false};
+function fm(n){if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return n}
+function sc(s){return s>=75?'#34d399':s>=50?'#fbbf24':s>=25?'#fb923c':'#f87171'}
+function sb(s){return s>=75?'g':s>=50?'y':'o'}
+function sl(s){return s>=75?'Excellent':s>=50?'Good':s>=25?'Challenging':'Avoid'}
+function rn(){var t=[{i:'scan',l:'🔍 Quick Scan'},{i:'feed',l:'📡 Live Feed'},{i:'compare',l:'⚔️ Compare'},{i:'saved',l:'💾 Saved'},{i:'ai',l:'🤖 AI Advisor'}];
+document.getElementById('nav').innerHTML=t.map(function(x){return'<button class="'+(S.tab===x.i?'a':'')+'" onclick="S.tab=\''+x.i+'\';rn();rd()">'+x.l+(x.i==='saved'&&S.sv.length?'<span class="badge">'+S.sv.length+'</span>':'')+'</button>'}).join('')}
+function rd(){var a=document.getElementById('app');if(S.tab==='scan')a.innerHTML=rScan();else if(S.tab==='feed')a.innerHTML=rFeed();else if(S.tab==='compare')a.innerHTML=rComp();else if(S.tab==='saved')a.innerHTML=rSaved();else a.innerHTML=rAI()}
+function rScan(){var ex=['meditation','ai','crypto','lo-fi','space','fitness','gaming','finance'];var r='';
+if(S.sc){r='<div class="es"><div class="e">🔄</div><p style="color:#9ca3af">Analyzing...</p></div>'}
+else if(S.res){var x=S.res,s=x.s,c=sc(s.o);
+r='<div class="sc '+sb(s.o)+'"><div class="sci"><div style="text-align:center"><div class="scn" style="color:'+c+'">'+s.o+'</div><div class="scl">'+sl(s.o)+'</div></div><div class="si2"><h3>'+x.n+'</h3><div class="m"><span>💰 RPM: $'+s.rp.a+'–$'+s.rp.b+'</span><span>🎯 Demand: '+s.d+'/100</span><span>🚀 Growth: '+s.g+'/100</span></div><button class="svbtn'+(S.sv.indexOf(x.n)>=0?' s':'')+'" onclick="tg(\''+x.n+'\')">'+(S.sv.indexOf(x.n)>=0?'✓ Saved':'💾 Save')+'</button></div></div></div><div class="mg">'+[{l:'Demand',v:s.d,c:'#60a5fa'},{l:'Competition',v:s.c,c:'#f87171'},{l:'Growth',v:s.g,c:'#34d399'},{l:'Monetization',v:s.m*10,c:'#fbbf24'},{l:'Freshness',v:s.f,c:'#22d3ee'},{l:'Viral',v:s.vi,c:'#a78bfa'}].map(function(m){return'<div class="mc"><div class="v" style="color:'+m.c+'">'+m.v+'</div><div class="l">'+m.l+'</div><div class="b"><div class="bf" style="width:'+m.v+'%"></div></div></div>'}).join('')+'</div><div class="rs"><h4>Related Searches</h4><div class="tags">'+s.sr.map(function(t){return'<span class="tag">'+t+'</span>'}).join('')+'</div></div>'}
+else{r='<div class="es"><div class="e">🔍</div><p>Enter a topic above to scan</p></div>'}
+return'<h2 class="t">Quick Scan</h2><p class="sub">Enter a topic. Get a viability score 0-100.</p><div class="sb"><div class="si"><span style="padding:0 12px;font-size:20px">🔍</span><input id="si" placeholder="Enter a niche..." onkeydown="if(event.key==\'Enter\')ds()"><button onclick="ds()">Scan</button></div><div class="qt">'+ex.map(function(e){return'<button onclick="document.getElementById(\'si\').value=\''+e+'\'">'+e+'</button>'}).join('')+'</div></div>'+r}
+function ds(){var q=document.getElementById('si').value.trim().toLowerCase();if(!q)return;S.sc=true;rd();
+setTimeout(function(){var f=null;for(var k in NI){if(q.indexOf(k)>=0||k.indexOf(q)>=0){f={n:k,s:NI[k]};break}}
+if(!f){var h=0;for(var i=0;i<q.length;i++)h+=q.charCodeAt(i);f={n:q,s:{o:40+(h%50),d:50+(h%40),c:30+(h%50),g:40+(h%45),m:3+(h%7),f:30+(h%50),vi:40+(h%40),rp:{a:2+(h%3),b:5+(h%8)},sr:[q+' tutorial',q+' for beginners','best '+q]}}}
+S.res=f;S.sc=false;rd()},1200)}
+function rFeed(){var fl=CH.filter(function(c){if(S.ff!=='all'&&c.f!==S.ff)return false;if(c.s>S.ms)return false;return true});
+fl.sort(function(a,b){if(S.sb==='growth')return b.g-a.g;if(S.sb==='views')return b.v-a.v;return b.vi-a.vi});
+return'<h2 class="t" style="text-align:left;font-size:22px">Live Feed <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:20px;font-size:10px;color:#f87171"><span style="width:5px;height:5px;background:#ef4444;border-radius:50%;animation:pulse 2s infinite"></span>LIVE</span></h2><p class="sub" style="text-align:left">Real-time breakout channels</p><div class="fp"><div class="fg"><label>Format</label><div class="fb">'+['all','long','short','both'].map(function(f){return'<button class="'+(S.ff===f?'a':'')+'" onclick="S.ff=\''+f+'\';rd()">'+f+'</button>'}).join('')+'</div></div><div class="fg"><label>Max Subs: '+fm(S.ms)+'</label><input type="range" min="1000" max="100000" step="1000" value="'+S.ms+'" oninput="S.ms=Number(this.value);rd()"></div><div class="fg"><label>Sort</label><div class="fb">'+[{i:'growth',l:'📈 Growth'},{i:'views',l:'👁️ Views'},{i:'viral',l:'🔥 Viral'}].map(function(o){return'<button class="'+(S.sb===o.i?'a':'')+'" onclick="S.sb=\''+o.i+'\';rd()">'+o.l+'</button>'}).join('')+'</div></div></div><div class="cg">'+fl.map(function(c){return'<div class="cc"><div class="ch"><div class="ca">'+c.a+'</div><div><div class="cn">'+c.n+'</div><div class="ch2">'+c.h+'</div></div><button class="db" onclick="tg(\''+c.id+'\')" style="margin-left:auto">'+(S.sv.indexOf(c.id)>=0?'✓':'💾')+'</button></div><div class="cs"><div class="cb"><div class="cl">Subs</div><div class="cv">'+fm(c.s)+'</div></div><div class="cb"><div class="cl">Avg Views</div><div class="cv">'+fm(c.v)+'</div></div><div class="cb"><div class="cl">Growth</div><div class="cv gr">+'+c.g+'%</div></div><div class="cb"><div class="cl">RPM</div><div class="cv yl">$'+c.r+'</div></div></div><div class="ct"><span>'+c.f+'</span><span>'+c.d+'d</span>'+(c.m?'<span class="mon">💰</span>':'')+'</div><div class="vb"><div class="vh"><span>Viral Score</span><span>'+c.vi+'/100</span></div><div class="bar"><div class="fill" style="width:'+c.vi+'%"></div></div></div></div>'}).join('')+'</div>'}
+function rComp(){var av=Object.keys(NI).filter(function(n){return S.cn.indexOf(n)<0});var co=['#8b5cf6','#06b6d4','#f59e0b'];var ct='';
+if(S.cn.length>=2){var da=S.cn.map(function(n){return NI[n]});var w=S.cn.reduce(function(b,c){return NI[c].o>NI[b].o?c:b},S.cn[0]);
+var rw=[{l:'Overall',k:'o',f:function(v){return v+'/100'}},{l:'Demand',k:'d',f:function(v){return v+'/100'}},{l:'Competition',k:'c',f:function(v){return v+'/100'},lw:1},{l:'Growth',k:'g',f:function(v){return v+'/100'}},{l:'Monetization',k:'m',f:function(v){return v+'/10'}},{l:'Freshness',k:'f',f:function(v){return v+'/100'}},{l:'Viral',k:'vi',f:function(v){return v+'/100'}}];
+ct='<div class="nc">'+S.cn.map(function(n,i){return'<div class="ncp'+(n===w?' w':'')+'"><span class="dot" style="background:'+co[i]+'"></span><span style="text-transform:capitalize">'+n+'</span><span style="font-weight:bold;color:'+sc(NI[n].o)+'">'+NI[n].o+'</span>'+(n===w?' 🏆':'')+'<button class="rm" onclick="S.cn=S.cn.filter(function(x){return x!==\''+n+'\'});rd()">×</button></div>'}).join('')+'</div><table class="ct2"><thead><tr><th>Metric</th>'+S.cn.map(function(n,i){return'<th style="color:'+co[i]+';text-transform:capitalize">'+n+'</th>'}).join('')+'</tr></thead><tbody>'+rw.map(function(r){var vs=da.map(function(d){return d[r.k]});var bv=r.lw?Math.min.apply(null,vs):Math.max.apply(null,vs);return'<tr><td>'+r.l+'</td>'+da.map(function(d){return'<td class="'+(d[r.k]===bv?'best':'')+'">'+r.f(d[r.k])+(d[r.k]===bv&&da.length>1?' ★':'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table><div class="aiv"><div style="display:flex;gap:12px"><span style="font-size:24px">🤖</span><div><h4>AI Verdict</h4><p><strong style="color:#a78bfa;text-transform:capitalize">'+w+'</strong> is the stronger choice with score <strong style="color:#34d399">'+NI[w].o+'/100</strong>.'+(NI[w].c<50?' Low competition makes it easier to break through.':' High competition — need exceptional content.')+(NI[w].g>70?' Strong growth momentum.':'')+' RPM $'+NI[w].rp.a+'–$'+NI[w].rp.b+' = '+(NI[w].m>6?'strong':'moderate')+' monetization.</p></div></div></div>'}
+else if(S.cn.length===1){ct='<div class="nc">'+S.cn.map(function(n,i){return'<div class="ncp"><span class="dot" style="background:'+co[i]+'"></span><span style="text-transform:capitalize">'+n+'</span><span style="font-weight:bold;color:'+sc(NI[n].o)+'">'+NI[n].o+'</span><button class="rm" onclick="S.cn=S.cn.filter(function(x){return x!==\''+n+'\'});rd()">×</button></div>'}).join('')+'</div><div class="es"><div class="e">👆</div><p>Add one more niche</p></div>'}
+else{ct='<div class="es"><div class="e">⚔️</div><p>Add 2+ niches to compare</p><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px">'+['meditation','ai','crypto','space','fitness','finance'].map(function(n){return'<button onclick="ac(\''+n+'\')" style="padding:6px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;color:#9ca3af;cursor:pointer;text-transform:capitalize">+ '+n+'</button>'}).join('')+'</div></div>'}
+return'<h2 class="t">Niche Battle</h2><p class="sub">Compare up to 3 niches</p><div style="max-width:500px;margin:0 auto 16px"><div style="display:flex;gap:6px"><input id="ci" placeholder="Type niche name..." style="flex:1;background:#12131a;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;color:#fff;outline:none;font-size:12px" onkeydown="if(event.key==\'Enter\')ac(this.value.toLowerCase().trim())"><button onclick="ac(document.getElementById(\'ci\').value.toLowerCase().trim())" style="padding:10px 16px;background:#7c3aed;border:0;border-radius:10px;color:#fff;cursor:pointer"'+(S.cn.length>=3?' disabled':'')+'>+ Add</button></div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">'+av.slice(0,6).map(function(n){return'<button onclick="ac(\''+n+'\')" style="padding:4px 10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;color:#9ca3af;cursor:pointer;font-size:10px;text-transform:capitalize">+ '+n+'</button>'}).join('')+'</div></div>'+ct}
+function ac(n){if(!n||S.cn.length>=3||S.cn.indexOf(n)>=0||!NI[n])return;S.cn.push(n);rd()}
+function rSaved(){var sn=S.sv.filter(function(id){return NI[id]});var sc2=S.sv.filter(function(id){return!NI[id]});var sch=CH.filter(function(c){return sc2.indexOf(c.id)>=0});
+if(!S.sv.length)return'<h2 class="t">Saved Items</h2><p class="sub">Your collection</p><div class="es"><div class="e">📌</div><p>No saved items yet</p></div>';
+var h='<h2 class="t">Saved Items</h2><p class="sub">Your collection</p>';
+if(sn.length){h+='<h3 style="font-size:14px;margin-bottom:12px">💾 Niches ('+sn.length+')</h3><div class="sg">'+sn.map(function(n){var s=NI[n];return'<div class="scd"><div class="top"><div><h4>'+n+'</h4><span style="font-size:11px;font-weight:bold;color:'+sc(s.o)+'">'+s.o+'/100 — '+sl(s.o)+'</span></div><button class="db" onclick="tg(\''+n+'\')">🗑️</button></div><div class="sts"><div class="st"><div class="sl">Demand</div><div class="sv">'+s.d+'</div></div><div class="st"><div class="sl">Growth</div><div class="sv">'+s.g+'</div></div><div class="st"><div class="sl">RPM</div><div class="sv">$'+s.rp.a+'–$'+s.rp.b+'</div></div></div></div>'}).join('')+'</div>'}
+if(sch.length){h+='<h3 style="font-size:14px;margin:20px 0 12px">💾 Channels ('+sch.length+')</h3><div class="sg">'+sch.map(function(c){return'<div class="scd"><div class="top"><div style="display:flex;align-items:center;gap:8px"><div class="ca" style="width:32px;height:32px;font-size:16px">'+c.a+'</div><div><div class="cn">'+c.n+'</div><div class="ch2">'+c.h+'</div></div></div><button class="db" onclick="tg(\''+c.id+'\')">🗑️</button></div><div class="sts"><div class="st"><div class="sl">Subs</div><div class="sv">'+fm(c.s)+'</div></div><div class="st"><div class="sl">Growth</div><div class="sv" style="color:#34d399">+'+c.g+'%</div></div><div class="st"><div class="sl">RPM</div><div class="sv" style="color:#fbbf24">$'+c.r+'</div></div></div></div>'}).join('')+'</div>'}
+return h}
+function rAI(){return'<h2 class="t">🤖 AI Advisor</h2><p class="sub">Your YouTube strategist</p><div class="chc"><div class="chm" id="chm">'+S.cm.map(function(m){return'<div class="cm '+(m.r==='ai'?'ai':'u')+'"><div class="cma">'+(m.r==='ai'?'🤖':'👤')+'</div><div><div class="cmb">'+m.t+'</div>'+(m.sg?'<div class="csg">'+m.sg.map(function(s){return'<button onclick="sc2(\''+s.replace(/'/g,"\\'")+'\')">'+s+'</button>'}).join('')+'</div>':'')+'</div></div>'}).join('')+'</div><div class="chi"><input id="chi" placeholder="Ask about YouTube niches..." onkeydown="if(event.key==\'Enter\')sc2()"><button onclick="sc2()">📤</button></div></div>'}
+function sc2(t){var i=document.getElementById('chi');var m=t||i.value.trim();if(!m)return;S.cm.push({r:'user',t:m});if(i)i.value='';rd();
+setTimeout(function(){var l=m.toLowerCase(),r,sg;
+if(l.indexOf('beginner')>=0||l.indexOf('start')>=0){r="For beginners:\n\n🥇 Lo-Fi Music (76) — Low competition\n🥈 Space & Science (85) — Evergreen\n🥉 Meditation (82) — Growing\n\nTip: Publish 3-5 videos/week consistently.";sg=['Tell me about Lo-Fi','How to start?','AI niches?']}
+else if(l.indexOf('trend')>=0){r="Trending now:\n\n🔥 AI Tools — +420%\n🔥 Faceless YouTube — +280%\n🔥 Solar Energy — +195%\n🔥 AI Music — +340%\n\nWarning: fast competition!";sg=['Analyze AI Tools','What next?']}
+else if(l.indexOf('rpm')>=0||l.indexOf('money')>=0){r="Highest RPM:\n\n💰 Finance — $8–$15\n💰 Crypto — $7–$14\n💰 Tech Reviews — $5.5–$9.2\n💰 Real Estate — $4.8–$12.8";sg=['Best balance?','Show finance']}
+else if(l.indexOf('low')>=0||l.indexOf('competition')>=0){r="Low competition:\n\n🎯 Lo-Fi — 28/100\n🎯 Space — 42/100\n🎯 Meditation — 35/100\n🎯 History — 42/100\n\nCreate 20-30 videos consistently.";sg=['Best for faceless?','Compare these']}
+else{r='Based on "'+m+'":\n\n- Check demand\n- Check competition\n- Check monetization\n\nUse Quick Scan to check score.';sg=['Beginners?','Trending?','Best RPM?','Low competition?']}
+S.cm.push({r:'ai',t:r,sg:sg});rd();var el=document.getElementById('chm');if(el)el.scrollTop=el.scrollHeight},1200)}
+function tg(id){if(S.sv.indexOf(id)>=0)S.sv=S.sv.filter(function(x){return x!==id});else S.sv.push(id);rn();rd()}
+rn();rd();
+</script></body></html>
